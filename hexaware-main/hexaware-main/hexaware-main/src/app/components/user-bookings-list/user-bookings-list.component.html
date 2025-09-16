@@ -1,0 +1,119 @@
+<!-- <div class="background-image">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>User Bookings List</h2>
+                    </div>
+                    <div class="card-body">
+                        <ng-container *ngIf="searchResults && searchResults.length > 0; else noResults">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Reservation ID</th>
+                                        <th>Check-In Date</th>
+                                        <th>Check-Out Date</th>
+                                        <th>Number of Adults</th>
+                                        <th>Number of Children</th>
+                                        <th>Total Amount</th>
+                                        <th>Hotel Name</th>
+                                        <th>Rooms List</th>
+                                        <th>Reservation Status</th>
+                                        <th>Refund Processed</th>
+                                        <th>Action</th>
+                                        <th>Review</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let reservation of searchResults">
+                                        <td>{{ reservation.reservationId }}</td>
+                                        <td>{{ reservation.checkInDate }}</td>
+                                        <td>{{ reservation.checkOutDate }}</td>
+                                        <td>{{ reservation.numberOfAdults }}</td>
+                                        <td>{{ reservation.numberOfChildren }}</td>
+                                        <td>{{ reservation.totalAmount }}</td>
+                                        <td>{{reservation.hotelName}}</td>
+                                        <td>{{reservation.roomIds}}</td>
+                                        <td>{{ reservation.reservationStatus }}</td>
+                                        <td>{{ reservation.refundProcessed ? 'Processed' : 'Not Processed' }}</td>
+                                        <td>
+                                            <button class="btn btn-danger"
+                                                (click)="cancelAndRefund(reservation.reservationId)">Cancel &
+                                                Refund</button>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-primary ml-2"
+                                                (click)="addReview(reservation.reservationId)">Add Review</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <mat-paginator [length]="totalItems" [pageSize]="itemsPerPage"
+                                [pageSizeOptions]="[5, 10, 25, 100]" (page)="onPageChange($event)"></mat-paginator>
+
+                        </ng-container>
+                        <ng-template #noResults>
+                            <div class="no-results">
+                                <p>No reservations found.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="background-image">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>User Bookings List</h2>
+                    </div>
+                    <div class="card-body">
+                        <ng-container *ngIf="searchResults && searchResults.length > 0; else noResults">
+                            <div class="row">
+                                <div *ngFor="let reservation of searchResults" class="col-md-4 col-sm-6 col-xs-12">
+                                    <div class="reservation-tile">
+                                        <div class="reservation-header">
+                                            <h4>Reservation ID: {{ reservation.reservationId }}</h4>
+                                        </div>
+                                        <div class="reservation-body">
+                                            <p>Check-In Date: {{ reservation.checkInDate }}</p>
+                                            <p>Check-Out Date: {{ reservation.checkOutDate }}</p>
+                                            <p>Number of Adults: {{ reservation.numberOfAdults }}</p>
+                                            <p>Number of Children: {{ reservation.numberOfChildren }}</p>
+                                            <p>Total Amount: {{ reservation.totalAmount }}</p>
+                                            <p>Hotel Name: {{ reservation.hotelName }}</p>
+                                            <p>Rooms Nos: {{ reservation.roomIds }}</p>
+                                            <p>Reservation Status: {{ reservation.reservationStatus }}</p>
+                                            <p>Refund Processed: {{ reservation.refundProcessed ? 'Processed' : 'Not Processed' }}</p>
+                                        </div>
+                                        <div class="reservation-footer">
+                                            <button class="btn btn-danger"
+                                                (click)="cancelAndRefund(reservation.reservationId)">Cancel &
+                                                Refund</button>
+                                            <button class="btn btn-primary ml-2"
+                                                (click)="addReview(reservation.reservationId)">Add Review</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+
+                        </ng-container>
+                        <ng-template #noResults>
+                            <div class="no-results">
+                                <p>No reservations found.</p>
+                            </div>
+                        </ng-template>
+                        <mat-paginator [length]="totalItems" [pageSize]="itemsPerPage"
+                                [pageSizeOptions]="[1, 3, 6]" (page)="onPageChange($event)"></mat-paginator>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

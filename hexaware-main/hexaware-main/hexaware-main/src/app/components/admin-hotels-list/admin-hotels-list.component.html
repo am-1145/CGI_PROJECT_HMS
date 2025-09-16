@@ -1,0 +1,128 @@
+<!-- <div class="background-image">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-11">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Hotels List</h2>
+                    </div>
+                    <div class="card-body">
+                        
+                        <div class="d-flex" style="margin-bottom: 2%;">
+                            <input class="form-control" type="search" placeholder="Search by Location"
+                                aria-label="Search" [(ngModel)]="search">
+                            <button type="button" class="btn btn-outline-info ml-3" (click)="searchHotelByLocation()">
+                                <i class="bi bi-search"></i>
+                                Search By Location
+                            </button>
+                            <button type="button" class="btn btn-outline-info ml-3" (click)="searchHotelByName()">
+                                <i class="bi bi-search"></i>
+                                Search By Name
+                            </button>
+                        </div>
+
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Hotel ID</th>
+                                    <th>Hotel Name</th>
+                                    <th>Location</th>
+                                    <th>Dining</th>
+                                    <th>Parking</th>
+                                    <th>Free WiFi</th>
+                                    <th>Room Service</th>
+                                    <th>Swimming Pool</th>
+                                    <th>Fitness Center</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let hotel of pagedHotelsList">
+                                    <td>{{ hotel.hotelId }}</td>
+                                    <td>{{ hotel.hotelName }}</td>
+                                    <td>{{ hotel.location }}</td>
+                                    <td>{{ hotel.hasDining ? 'Available' : 'Not Available' }}</td>
+                                    <td>{{ hotel.hasParking ? 'Available' : 'Not Available' }}</td>
+                                    <td>{{ hotel.hasFreeWiFi ? 'Available' : 'Not Available' }}</td>
+                                    <td>{{ hotel.hasRoomService ? 'Available' : 'Not Available' }}</td>
+                                    <td>{{ hotel.hasSwimmingPool ? 'Available' : 'Not Available' }}</td>
+                                    <td>{{ hotel.hasFitnessCenter ? 'Available' : 'Not Available' }}</td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        
+                        <mat-paginator [length]="totalHotels" [pageSize]="itemsPerPage"
+                            [pageSizeOptions]="[5, 10, 25, 100]" (page)="onPageChange($event)">
+                        </mat-paginator>
+                    </div>
+                </div>
+                <br>
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="background-image">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-11">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Hotels List</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Search bar -->
+                        <div class="d-flex" style="margin-bottom: 2%;">
+                            <input class="form-control" type="search" placeholder="Enter Location or Hotel Name"
+                                aria-label="Search" [(ngModel)]="search">
+                            <button type="button" class="btn btn-outline-info ml-3"
+                                (click)="searchHotelByNameOrLocation()">
+                                <i class="bi bi-search"></i>
+                                Search Hotels
+                            </button>
+                            <!-- <button type="button" class="btn btn-outline-info ml-3" (click)="searchHotelByLocation()">
+                                <i class="bi bi-search"></i>
+                                Search By Location
+                            </button>
+                            <button type="button" class="btn btn-outline-info ml-3" (click)="searchHotelByName()">
+                                <i class="bi bi-search"></i>
+                                Search By Name
+                            </button> -->
+                        </div>
+
+                        <!-- Tiles -->
+                        <div class="row" *ngIf="pagedHotelsList && pagedHotelsList.length > 0">
+                            <div *ngFor="let hotel of pagedHotelsList" class="col-md-4 col-sm-6 col-xs-12">
+                                <div class="hotel-tile">
+                                    <div class="hotel-header">
+                                        <h4>Hotel ID: {{ hotel.hotelId }}</h4>
+                                    </div>
+                                    <div class="hotel-body">
+                                        <p>Hotel Name: {{ hotel.hotelName }}</p>
+                                        <p>Location: {{ hotel.location }}</p>
+                                        <p>Dining: {{ hotel.hasDining ? 'Available' : 'Not Available' }}</p>
+                                        <p>Parking: {{ hotel.hasParking ? 'Available' : 'Not Available' }}</p>
+                                        <p>Free WiFi: {{ hotel.hasFreeWiFi ? 'Available' : 'Not Available' }}</p>
+                                        <p>Room Service: {{ hotel.hasRoomService ? 'Available' : 'Not Available' }}</p>
+                                        <p>Swimming Pool: {{ hotel.hasSwimmingPool ? 'Available' : 'Not Available' }}
+                                        </p>
+                                        <p>Fitness Center: {{ hotel.hasFitnessCenter ? 'Available' : 'Not Available' }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MatPaginator for pagination -->
+                        <mat-paginator [length]="totalHotels" [pageSize]="itemsPerPage" [pageSizeOptions]="[1, 3, 6]"
+                            (page)="onPageChange($event)">
+                        </mat-paginator>
+                    </div>
+                </div>
+                <br>
+            </div>
+        </div>
+    </div>
+</div>

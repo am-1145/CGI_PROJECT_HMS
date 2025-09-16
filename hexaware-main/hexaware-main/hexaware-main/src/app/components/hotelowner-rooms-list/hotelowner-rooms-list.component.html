@@ -1,0 +1,95 @@
+<!-- <div class="background-image">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Rooms List</h2>
+                    </div>
+                    <div class="card-body">
+                        <table class="table" *ngIf="roomList && roomList.length > 0">
+                            <thead>
+                                <tr>
+                                    <th>Room ID</th>
+                                    <th>Room Size</th>
+                                    <th>Bed Type</th>
+                                    <th>Max Occupancy</th>
+                                    <th>Base Fare</th>
+                                    <th>AC</th>
+                                    <th>Availability Status</th>
+                                    <th>Update Room</th>
+                                    <th>Delete Room</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let room of pagedRoomList">
+                                    <td>{{ room.roomId }}</td>
+                                    <td>{{ room.roomSize }}</td>
+                                    <td>{{ room.bedType }}</td>
+                                    <td>{{ room.maxOccupancy }}</td>
+                                    <td>{{ room.baseFare }}</td>
+                                    <td>{{ room.ac ? 'Yes' : 'No' }}</td>
+                                    <td>{{ room.availabilityStatus ? 'Available' : 'Not Available' }}</td>
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            (click)="updateRoom(room.roomId)">Update</button>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-danger" (click)="deleteRoom(room.roomId)">Delete</button>
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                        <mat-paginator [length]="totalRooms" [pageSize]="itemsPerPage"
+                            [pageSizeOptions]="[1, 5, 10, 25, 100]" (page)="onPageChange($event)"></mat-paginator>
+                    </div>
+                </div>
+                <br>
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="background-image">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Rooms List</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" *ngIf="roomList && roomList.length > 0">
+                            <div *ngFor="let room of pagedRoomList" class="col-md-4 col-sm-6 col-xs-12">
+                                <div class="room-tile">
+                                    <div class="room-header">
+                                        <h4>Room ID: {{ room.roomId }}</h4>
+                                    </div>
+                                    <div class="room-body">
+                                        <p>Room Size: {{ room.roomSize }}</p>
+                                        <p>Bed Type: {{ room.bedType }}</p>
+                                        <p>Max Occupancy: {{ room.maxOccupancy }}</p>
+                                        <p>Base Fare: {{ room.baseFare }}</p>
+                                        <p>AC: {{ room.ac? 'Yes' : 'No' }}</p>
+                                        <p>Availability Status: {{ room.availabilityStatus? 'Available' : 'Not Available' }}</p>
+                                    </div>
+                                    <div class="room-footer">
+                                        <button class="btn btn-primary"
+                                            (click)="updateRoom(room.roomId)">Update</button>
+                                        <button class="btn btn-danger" (click)="deleteRoom(room.roomId)">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <mat-paginator [length]="totalRooms" [pageSize]="itemsPerPage"
+                            [pageSizeOptions]="[1, 3,6]" (page)="onPageChange($event)"></mat-paginator>
+                    </div>
+                </div>
+                <br>
+            </div>
+        </div>
+    </div>
+</div>

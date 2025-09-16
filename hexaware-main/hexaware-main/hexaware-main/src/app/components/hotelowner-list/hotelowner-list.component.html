@@ -1,0 +1,80 @@
+<!-- <div class="background-image">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Hotel Owner List</h2>
+                    </div>
+                    <div class="card-body">
+                        <table class="table" *ngIf="hotelownerList && hotelownerList.length > 0">
+                            <thead>
+                                <tr>
+                                    <th>Hotel Owner ID</th>
+                                    <th>Hotel Owner Name</th>
+                                    <th>Email</th>
+                                    <th>Gender</th>
+                                    <th>Address</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let hotel of pagedHotelownerList">
+                                    <td>{{ hotel.hotelOwnerId }}</td>
+                                    <td>{{ hotel.hotelOwnerName }}</td>
+                                    <td>{{ hotel.email }}</td>
+                                    <td>{{ hotel.gender }}</td>
+                                    <td>{{ hotel.address }}</td>
+                                    <td>
+                                        <button class="btn btn-danger"
+                                            (click)="deleteHotelowner(hotel.hotelOwnerId)">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <mat-paginator [length]="totalItems" [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 25, 100]"
+                            (page)="onPageChange($event)"></mat-paginator>
+                    </div>
+                    <br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="background-image">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Hotel Owner List</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" *ngIf="hotelownerList && hotelownerList.length > 0">
+                            <div *ngFor="let hotel of pagedHotelownerList" class="col-md-4 col-sm-6 col-xs-12">
+                                <div class="hotel-owner-tile">
+                                    <div class="hotel-owner-header">
+                                        <h4>Hotel Owner ID: {{ hotel.hotelOwnerId }}</h4>
+                                    </div>
+                                    <div class="hotel-owner-body">
+                                        <p>Hotel Owner Name: {{ hotel.hotelOwnerName }}</p>
+                                        <p>Email: {{ hotel.email }}</p>
+                                        <p>Gender: {{ hotel.gender }}</p>
+                                        <p>Address: {{ hotel.address }}</p>
+                                    </div>
+                                    <div class="hotel-owner-footer">
+                                        <button class="btn btn-danger"
+                                            (click)="deleteHotelowner(hotel.hotelOwnerId)">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <mat-paginator [length]="totalItems" [pageSize]="pageSize" [pageSizeOptions]="[1, 3]"
+                            (page)="onPageChange($event)"></mat-paginator>
+                    </div>
+                    <br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

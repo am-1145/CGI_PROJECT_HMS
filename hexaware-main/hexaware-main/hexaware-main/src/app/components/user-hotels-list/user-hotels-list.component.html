@@ -1,0 +1,79 @@
+<div class="background-image">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-20">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Hotels List</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Search bar -->
+                        <div class="d-flex" style="margin-bottom: 2%;">
+                            <input class="form-control" type="search" placeholder="Enter Location or Hotel Name"
+                                aria-label="Search" [(ngModel)]="search">
+                            <button type="button" class="btn btn-outline-info ml-3" (click)="searchHotelByNameOrLocation()">
+                                <i class="bi bi-search"></i>
+                                Search Hotels
+                            </button>
+                            <!-- <button type="button" class="btn btn-outline-info ml-3" (click)="searchHotelByLocation()">
+                                <i class="bi bi-search"></i>
+                                Search By Location
+                            </button>
+                            <button type="button" class="btn btn-outline-info ml-3" (click)="searchHotelByName()">
+                                <i class="bi bi-search"></i>
+                                Search By Name
+                            </button> -->
+                        </div>
+
+
+                        <div class="row">
+                            <div *ngFor="let hotel of pagedHotelsList" class="col-md-4 col-sm-6 col-xs-12">
+                                <div class="hotel-tile">
+                                    <div class="hotel-border">
+                                        <h4>{{ hotel.hotelName }}</h4>
+                                        <p>Location: {{ hotel.location }}</p>
+                                        <p>Hotel Id: {{ hotel.hotelId }}</p>
+                                        <p>
+                                            <span *ngIf="hotel.hasDining">Dining: Available</span>
+                                            <span *ngIf="!hotel.hasDining">Dining: Not Available</span>
+                                        </p>
+                                        <p>
+                                            <span *ngIf="hotel.hasParking">Parking: Available</span>
+                                            <span *ngIf="!hotel.hasParking">Parking: Not Available</span>
+                                        </p>
+                                        <p>
+                                            <span *ngIf="hotel.hasFreeWiFi">Free WiFi: Available</span>
+                                            <span *ngIf="!hotel.hasFreeWiFi">Free WiFi: Not Available</span>
+                                        </p>
+                                        <p>
+                                            <span *ngIf="hotel.hasRoomService">Room Service: Available</span>
+                                            <span *ngIf="!hotel.hasRoomService">Room Service: Not Available</span>
+                                        </p>
+                                        <p>
+                                            <span *ngIf="hotel.hasSwimmingPool">Swimming Pool: Available</span>
+                                            <span *ngIf="!hotel.hasSwimmingPool">Swimming Pool: Not Available</span>
+                                        </p>
+                                        <p>
+                                            <span *ngIf="hotel.hasFitnessCenter">Fitness Center: Available</span>
+                                            <span *ngIf="!hotel.hasFitnessCenter">Fitness Center: Not Available</span>
+                                        </p>
+                                        <button type="button" class="btn btn-primary custom-btn"
+                                            (click)="goToRoom(hotel.hotelId, hotel.hotelName)">
+                                            See Rooms
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MatPaginator for pagination -->
+                        <mat-paginator [length]="totalHotels" [pageSize]="itemsPerPage" [pageSizeOptions]="[1,3]"
+                            (page)="onPageChange($event)">
+                        </mat-paginator>
+                    </div>
+                </div>
+                <br>
+            </div>
+        </div>
+    </div>
+</div>
